@@ -117,14 +117,14 @@ int EditorPlugin::canOpenFile(const QString &fileName) {
 
 /**
  * \brief open a file
- * \param x the row to move the cursor to
- * \param y the line to move the cursor to
- * \param z unused, ignored
+ * \param line the 0-based line to move the cursor to
+ * \param column the 0-based column to move the cursor to
+ * \param extra unused, ignored
  * \return true if the file was opened, and the cursor reached the specified
  * location
  *
- * This function is used to open a file. The \b x and \b y parameters
- * can be used to specify the row/column to move the cursor to. If those
+ * This function is used to open a file. The \b line and \b column parameters
+ * can be used to specify the line/column to move the cursor to. If those
  * parameters have the value -1 the cursor will move to the "0" position
  * of that coordinate.
  *
@@ -135,7 +135,7 @@ int EditorPlugin::canOpenFile(const QString &fileName) {
  * without any problems.
  *
  */
-qmdiClient *EditorPlugin::openFile(const QString &fileName, int x, int y, int z) {
+qmdiClient *EditorPlugin::openFile(const QString &fileName, int line, int column, int extra) {
     auto editor = new QexTextEdit2(fileName, true, dynamic_cast<QMainWindow *>(mdiServer));
     auto fontName = config.getVariable<QString>(CONFIG_KEY_FONT);
     auto newFont = QFont();
@@ -153,9 +153,9 @@ qmdiClient *EditorPlugin::openFile(const QString &fileName, int x, int y, int z)
     // 1) move the cursor as specified in the parameters
     // 2) return false if the was was not open for some reason
     return editor;
-    Q_UNUSED(x);
-    Q_UNUSED(y);
-    Q_UNUSED(z);
+    Q_UNUSED(line);
+    Q_UNUSED(column);
+    Q_UNUSED(extra);
 }
 
 void EditorPlugin::fileNew() {

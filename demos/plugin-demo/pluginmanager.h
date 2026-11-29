@@ -74,7 +74,7 @@ class PluginManager : public QMainWindow, public qmdiHost {
     void restoreSettings();
     void saveSettings();
     void updateActionsStatus();
-    qmdiClient *openFile(const QString &fileName, int x = -1, int y = -1, int z = -1);
+    qmdiClient *openFile(const QString &fileName, int line = -1, int column = -1, int extra = -1);
     bool openFiles(const QStringList &fileNames);
 
     QFuture<CommandArgs> handleCommandAsync(const QString &command, const CommandArgs &args);

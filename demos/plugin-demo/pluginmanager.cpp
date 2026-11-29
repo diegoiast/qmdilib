@@ -747,10 +747,10 @@ void PluginManager::updateActionsStatus() {
 /**
  * \brief open a file, using the most suitable plugin
  * \param fileName a file name, or some king of URL
- * \param x dummy variable - see documentation of IPlugin::openFile()
- * \param y dummy variable - see documentation of IPlugin::openFile()
- * \param z dummy variable - see documentation of IPlugin::openFile()
- * \return false if the loading failed from any reason
+ * \param line 0-based line passed to IPlugin::openFile()
+ * \param column 0-based column passed to IPlugin::openFile()
+ * \param extra backend-specific value passed to IPlugin::openFile()
+ * \return the opened client, or nullptr if the loading failed
  *
  * The plugin manager will try to find a plugin which is most suitable for
  * loading this file, by calling IPlugin::canOpenFile(). The plugin which
@@ -760,14 +760,14 @@ void PluginManager::updateActionsStatus() {
  * ask for "loading" some "file", which can have any meaning you define in the
  * plugin handling this kind of "document".
  *
- * The parameters \b x \b y \b z will be sent to IPlugin::openFile(). Follow
+ * The parameters \b line \b column \b extra will be sent to IPlugin::openFile(). Follow
  * the documentation for more details.
  *
  * \see IPlugin::canOpenFile()
  * \see IPlugin::openFile()
  * \todo how does a developer know why the loading of a file failed?
  */
-qmdiClient *PluginManager::openFile(const QString &fileName, int x, int y, int z) {
+qmdiClient *PluginManager::openFile(const QString &fileName, int line, int column, int extra) {
     // see which plugin is the most suited for openning this file
     auto bestPlugin = bestPluginForFile(fileName);
     if (!bestPlugin) {
@@ -781,11 +781,11 @@ qmdiClient *PluginManager::openFile(const QString &fileName, int x, int y, int z
     if (i != -1) {
         auto client = mdiServer->getClient(i);
         mdiServer->setCurrentClientIndex(i);
-        return bestPlugin->navigateFile(client, x, y, x);
+        return bestPlugin->navigateFile(client, line, column, extra);
     }
 
     // ask best plugin to open the file
-    auto fileOpened = bestPlugin->openFile(fileName, x, y, z);
+    auto fileOpened = bestPlugin->openFile(fileName, line, column, extra);
     return fileOpened;
 }
 
@@ -795,8 +795,8 @@ qmdiClient *PluginManager::openFile(const QString &fileName, int x, int y, int z
  * \return false if any one of the file loadings failed
  *
  * Each one of the files will be opened by the most suitable plugin in the
- * system. The files will be opened with the default parameters (x=-1, y=-1,
- * z=-1).
+ * system. The files will be opened with the default parameters (line=-1,
+ * column=-1, extra=-1).
  *
  * \see openFile()
  * \todo how does a developer know why the loading of one of the files failed?

@@ -94,14 +94,14 @@ bool RichTextPlugin::canCloseClient(CloseReason) {
 
 /**
  * \brief open a file
- * \param x the row to move the cursor to
- * \param y the line to move the cursor to
- * \param z unused, ignored
+ * \param line the 0-based line to move the cursor to
+ * \param column the 0-based column to move the cursor to
+ * \param extra unused, ignored
  * \return true if the file was opened, and the cursor reached the specified
  * location
  *
- * This function is used to open a file. The \b x and \b y parameters
- * can be used to specify the row/column to move the cursor to. If those
+ * This function is used to open a file. The \b line and \b column parameters
+ * can be used to specify the line/column to move the cursor to. If those
  * parameters have the value -1 the cursor will move to the "0" position
  * of that coordinate.
  *
@@ -112,15 +112,15 @@ bool RichTextPlugin::canCloseClient(CloseReason) {
  * without any problems.
  *
  */
-qmdiClient *RichTextPlugin::openFile(const QString &fileName, int x, int y, int z) {
+qmdiClient *RichTextPlugin::openFile(const QString &fileName, int line, int column, int extra) {
     RichTextClient *editor = new RichTextClient(fileName, dynamic_cast<QMainWindow *>(mdiServer));
     //	editor-setMDIclientName( tr("RichText") );
     editor->hide();
     mdiServer->addClient(editor);
     return editor;
-    Q_UNUSED(x);
-    Q_UNUSED(y);
-    Q_UNUSED(z);
+    Q_UNUSED(line);
+    Q_UNUSED(column);
+    Q_UNUSED(extra);
 }
 
 void RichTextPlugin::fileNew() {

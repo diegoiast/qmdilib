@@ -59,8 +59,11 @@ class IPlugin : public QObject, public qmdiClient {
 
     virtual QStringList myExtensions();
     virtual int canOpenFile(const QString &fileName);
-    virtual qmdiClient *openFile(const QString &fileName, int x = -1, int y = -1, int z = -1);
-    virtual qmdiClient *navigateFile(qmdiClient *client, int x, int y, int z);
+    /// Coordinates are 0-based (line, column). `extra` is backend-specific;
+    /// the text editor uses it as a font size.
+    virtual qmdiClient *openFile(const QString &fileName, int line = -1, int column = -1,
+                                 int extra = -1);
+    virtual qmdiClient *navigateFile(qmdiClient *client, int line, int column, int extra);
 
     virtual int canHandleAsyncCommand(const QString &command, const CommandArgs &args) const;
     virtual QFuture<CommandArgs> handleCommandAsync(const QString &command,

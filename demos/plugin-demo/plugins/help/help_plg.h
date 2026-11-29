@@ -28,8 +28,8 @@ class HelpPlugin : public IPlugin {
     void on_browser_sourceChanged(const QUrl &src);
 
     int canOpenFile(const QString fileName);
-    bool openFile(const QString fileName, int x = -1, int y = -1, int z = -1);
-    bool loadHTML(QString fileName, int x = -1, int y = -1, int z = -1);
+    bool openFile(const QString fileName, int line = -1, int column = -1, int extra = -1);
+    bool loadHTML(QString fileName, int line = -1, int column = -1, int extra = -1);
 
   private:
     QAction *actionAbout;

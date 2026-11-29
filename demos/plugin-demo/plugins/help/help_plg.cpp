@@ -155,7 +155,7 @@ int HelpPlugin::canOpenFile(const QString fileName) {
     }
 }
 
-bool HelpPlugin::openFile(const QString fileName, int x, int y, int z) {
+bool HelpPlugin::openFile(const QString fileName, int line, int column, int extra) {
     QUrl u(fileName);
     bool fileLoaded = false;
 
@@ -166,16 +166,16 @@ bool HelpPlugin::openFile(const QString fileName, int x, int y, int z) {
             fileLoaded =
                 loadHTML(QLibraryInfo::path(QLibraryInfo::DocumentationPath) +
                              QLatin1String("/html/") + u.path().toLower() + QLatin1String(".html"),
-                         x, y, z);
+                         line, column, extra);
         }
     } else if (QFile::exists(u.path())) {
-        fileLoaded = loadHTML(u.path(), x, y, z);
+        fileLoaded = loadHTML(u.path(), line, column, extra);
     }
 
     return fileLoaded;
 }
 
-bool HelpPlugin::loadHTML(QString fileName, int x, int y, int z) {
+bool HelpPlugin::loadHTML(QString fileName, int line, int column, int extra) {
     QexHelpBrowser *browser = new QexHelpBrowser(QUrl("file:" + fileName), true);
     browser->mdiClientName = tr("Qt help");
     browser->setObjectName(browser->mdiClientName);
@@ -184,7 +184,7 @@ bool HelpPlugin::loadHTML(QString fileName, int x, int y, int z) {
     mdiServer->addClient(browser);
 
     return true;
-    Q_UNUSED(x);
-    Q_UNUSED(y);
-    Q_UNUSED(z);
+    Q_UNUSED(line);
+    Q_UNUSED(column);
+    Q_UNUSED(extra);
 }

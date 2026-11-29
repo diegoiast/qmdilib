@@ -370,9 +370,9 @@ int IPlugin::canOpenFile(const QString &fileName) {
 /**
  * \brief open a file
  * \param fileName the file to open
- * \param x dummy variable - see documentation
- * \param y dummy variable - see documentation
- * \param z dummy variable - see documentation
+ * \param line 0-based line to move the cursor to, or -1
+ * \param column 0-based column to move the cursor to, or -1
+ * \param extra backend-specific value (the text editor uses it as a font size)
  * \return true if the file has been loaded
  *
  * This method is usually called by the plugin manager, once it calculated that
@@ -382,10 +382,9 @@ int IPlugin::canOpenFile(const QString &fileName) {
  * file and insert it into the mdi server of this plugin.
  *
  * The parameters sent to this function should mean something to this plugin,
- * but there is no real need to use them. For example, a plugin which displays
- * a 2D view of the world (like google maps or something similar), (x,y) can be
- * the coordinates and (z) the elevation. A text editor might use (x,y) and
- * ignore all (z) sent to it, etc.
+ * but there is no real need to use them. Text editors use (line, column) and
+ * usually ignore `extra`. Other plugins may interpret all three values in a
+ * backend-specific way.
  *
  * You need to remember that this can be also used to communicate between
  * plugins. One of the examples supplied in this library creates a help plugin
@@ -397,20 +396,20 @@ int IPlugin::canOpenFile(const QString &fileName) {
  *
  * \see IPlugin::newFileActions()
  */
-qmdiClient *IPlugin::openFile(const QString &fileName, int x, int y, int z) {
+qmdiClient *IPlugin::openFile(const QString &fileName, int line, int column, int extra) {
     Q_UNUSED(fileName);
-    Q_UNUSED(x);
-    Q_UNUSED(y);
-    Q_UNUSED(z);
+    Q_UNUSED(line);
+    Q_UNUSED(column);
+    Q_UNUSED(extra);
     // refuse to open any file
     return nullptr;
 }
 
-qmdiClient *IPlugin::navigateFile(qmdiClient *client, int x, int y, int z) {
+qmdiClient *IPlugin::navigateFile(qmdiClient *client, int line, int column, int extra) {
     Q_UNUSED(client);
-    Q_UNUSED(x);
-    Q_UNUSED(y);
-    Q_UNUSED(z);
+    Q_UNUSED(line);
+    Q_UNUSED(column);
+    Q_UNUSED(extra);
     return nullptr;
 }
 
