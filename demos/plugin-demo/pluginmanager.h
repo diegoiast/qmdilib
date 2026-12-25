@@ -78,6 +78,7 @@ class PluginManager : public QMainWindow, public qmdiHost {
     bool openFiles(const QStringList &fileNames);
 
     QFuture<CommandArgs> handleCommandAsync(const QString &command, const CommandArgs &args);
+    void broadcastCommand(const QString &command, const CommandArgs &args);
 
   public:
     QDockWidget *createNewPanel(Panels p, const QString &name, const QString &title,

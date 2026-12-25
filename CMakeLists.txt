@@ -167,4 +167,18 @@ target_link_libraries(registrationTests qmdilib Qt::Gui Qt6::Test)
 set_property(TARGET registrationTests PROPERTY AUTOMOC ON)
 add_test(NAME registrationTests COMMAND registrationTests)
 
+add_executable(broadcastCommandTests
+    tests/broadcastCommandTests.cpp
+    demos/common/common.qrc
+    demos/plugin-demo/iplugin.cpp
+    demos/plugin-demo/pluginmanager.cpp
+    demos/plugin-demo/pluginmanager.h
+    demos/plugin-demo/pluginmodel.cpp
+    demos/plugin-demo/pluginmodel.h
+)
+target_include_directories(broadcastCommandTests PRIVATE demos/plugin-demo)
+target_link_libraries(broadcastCommandTests qmdilib Qt6::Widgets Qt6::Test)
+set_target_properties(broadcastCommandTests PROPERTIES AUTOMOC ON AUTOUIC ON AUTORCC ON)
+add_test(NAME broadcastCommandTests COMMAND broadcastCommandTests)
+
 endif()

@@ -847,6 +847,27 @@ QFuture<CommandArgs> PluginManager::handleCommandAsync(const QString &command,
     return {};
 }
 
+/**
+ * \brief send a command to all the plugins which can handle it
+ * \param command the command to send
+ * \param args the arguments of the command
+ *
+ * handleCommandAsync() calls only the plugin with the highest priority, which is
+ * right for questions, as they need a single answer. Use this function for events,
+ * which every plugin should know about. The results of the plugins are ignored.
+ *
+ * \see handleCommandAsync()
+ */
+void PluginManager::broadcastCommand(const QString &command, const CommandArgs &args) {
+    // This is a copy, see the comment in handleCommandAsync()
+    auto const currentPlugins = enabledPlugins();
+    for (auto p : currentPlugins) {
+        if (p->canHandleAsyncCommand(command, args) > CommandPriority::NoPriority) {
+            p->handleCommandAsync(command, args);
+        }
+    }
+}
+
 auto static findFirstDockWidget(QMainWindow *mainWindow, Qt::DockWidgetArea dockArea)
     -> QDockWidget * {
     for (auto &widget : mainWindow->findChildren<QWidget *>()) {
